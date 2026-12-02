@@ -1,148 +1,180 @@
-# Documentação — DataCity Analytics
 
-## 1. Apresentação
+# DataCity Analytics
 
-Esta pasta reúne a documentação técnica, metodológica e organizacional do projeto **DataCity Analytics**, desenvolvido para analisar dados sintéticos do sistema de transporte público da cidade fictícia de **Nova Esperança**.
+Sistema de análise de dados de mobilidade urbana desenvolvido como projeto acadêmico. O projeto utiliza dados sintéticos de uma cidade fictícia chamada Nova Esperança para investigar o funcionamento do transporte público, identificar padrões operacionais e apresentar indicadores por meio de análises e visualizações.
 
-A documentação tem como objetivo registrar a arquitetura do sistema, a estrutura do banco de dados, os procedimentos de desenvolvimento, as análises realizadas e os resultados obtidos.
+## Objetivo
 
-O conteúdo deve acompanhar a implementação real do projeto, mantendo consistência entre a documentação e o código-fonte disponível no repositório.
+Analisar informações sobre regiões, linhas, veículos, viagens e ocorrências para identificar padrões relacionados à operação do transporte público e elaborar recomendações fundamentadas nos resultados.
 
-## 2. Objetivos da Documentação
+## Funcionalidades
 
-- Registrar a arquitetura e a organização do projeto.
-- Descrever as tecnologias e ferramentas utilizadas.
-- Documentar a estrutura e os relacionamentos do banco de dados.
-- Explicar o funcionamento dos módulos de acesso e processamento dos dados.
-- Registrar os procedimentos de tratamento e validação dos dados.
-- Apresentar as análises exploratórias e os indicadores desenvolvidos.
-- Documentar os dashboards e as visualizações.
-- Registrar as etapas de desenvolvimento e as atividades realizadas.
+- Conexão e consulta ao banco de dados MongoDB;
+- Organização do acesso aos dados por meio de repositórios;
+- Implementação de serviços relacionados às entidades;
+- Conversão dos documentos em DataFrames com Pandas;
+- Verificação da qualidade e integridade dos dados;
+- Limpeza e preparação dos dados;
+- Análise exploratória e cálculo de indicadores;
+- Geração de gráficos e visualizações;
+- Dashboard interativo desenvolvido com Streamlit;
+- Mapa geográfico desenvolvido com Folium;
+- Preparação dos dados para análises e exportações.
 
-## 3. Organização da Documentação
+## Tecnologias utilizadas
 
-A documentação está organizada nas seguintes áreas:
+- Python
+- MongoDB
+- PyMongo
+- Pandas
+- NumPy
+- Matplotlib
+- Scikit-learn
+- Streamlit
+- Folium
+- Jupyter Notebook
+- Pytest
 
-| Diretório | Descrição |
-|---|---|
-| `diagramas/` | Diagramas da arquitetura e dos componentes do sistema. |
-| `etapas/` | Registros das etapas de desenvolvimento e do planejamento Scrum. |
+## Estrutura do projeto
 
-## 4. Arquitetura do Projeto
+```text
+Data-City/
+│
+├── Analytics/
+│   ├── data_loader.py
+│   ├── data_quality.py
+│   ├── data_integrity.py
+│   ├── data_cleaner.py
+│   ├── eda.py
+│   └── visualizations.py
+│
+├── Config/
+│   └── database.py
+│
+├── Dashboard/
+│   ├── app.py
+│   └── pages/
+│       └── 1_Mapa_Geografico.py
+│
+├── Repositories/
+│   ├── base_repository.py
+│   ├── linha_repository.py
+│   ├── regiao_repository.py
+│   ├── veiculo_repository.py
+│   ├── viagem_repository.py
+│   └── ocorrencia_repository.py
+│
+├── Services/
+│   ├── linha_service.py
+│   ├── regiao_service.py
+│   ├── veiculo_service.py
+│   ├── viagem_service.py
+│   └── ocorrencia_service.py
+│
+├── Scripts/
+│
+├── docs/
+│   ├── README.md
+│   └── etapas/
+│       ├── README_SCRUM.md
+│       └── ETAPA_01_DIAGNOSTICO_ARQUITETURA.md
+│
+├── src/
+├── .env.example
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
 
-O DataCity Analytics está organizado em módulos responsáveis pelo acesso aos dados, aplicação de regras de negócio, processamento analítico e apresentação dos resultados.
+## Banco de dados
 
-### 4.1. Repositories
-
-Responsáveis pela comunicação com as coleções do MongoDB e pela execução das operações de consulta e recuperação dos dados.
-
-### 4.2. Services
-
-Responsáveis por organizar as operações e regras de negócio relacionadas às entidades do sistema.
-
-### 4.3. Analytics
-
-Responsável pelo processamento e análise dos dados, incluindo:
-
-- Carregamento dos dados para DataFrames.
-- Diagnóstico da qualidade dos dados.
-- Verificação da integridade referencial.
-- Limpeza e preparação dos dados.
-- Análise exploratória.
-- Construção de visualizações analíticas.
-
-### 4.4. Dashboard
-
-Responsável pela apresentação interativa dos resultados por meio do Streamlit, incluindo:
-
-- Indicadores gerais do transporte público.
-- Filtros para exploração dos dados.
-- Visualizações analíticas.
-- Distribuição geográfica das regiões e ocorrências de Nova Esperança.
-
-## 5. Banco de Dados
-
-O projeto utiliza MongoDB como sistema de gerenciamento de banco de dados.
-
-A base utilizada é denominada `datacity_db` e possui cinco coleções:
+O projeto utiliza o MongoDB, com o banco de dados `datacity_db`, organizado em cinco coleções:
 
 | Coleção | Descrição |
 |---|---|
-| `regioes` | Regiões territoriais da cidade fictícia. |
-| `linhas` | Linhas do sistema de transporte público. |
-| `veiculos` | Veículos cadastrados no sistema. |
-| `viagens` | Registros das viagens realizadas. |
-| `ocorrencias` | Ocorrências associadas às viagens. |
+| `regioes` | Informações das regiões da cidade |
+| `linhas` | Dados das linhas de transporte |
+| `veiculos` | Informações da frota |
+| `viagens` | Registros das viagens |
+| `ocorrencias` | Registros de ocorrências operacionais |
 
-O conjunto de dados contém 181.500 documentos distribuídos entre as cinco coleções.
+Os relacionamentos entre as coleções são realizados por meio de identificadores de referência.
 
-Os dados são sintéticos e foram estruturados para fins acadêmicos e de demonstração analítica.
+## Instalação e configuração
 
-## 6. Etapas do Desenvolvimento
+### 1. Clonar o repositório
 
-O desenvolvimento do projeto contempla as seguintes etapas:
+```bash
+git clone https://github.com/rafaelreis8000/Data-City.git
+```
 
-1. Definição do problema e dos objetivos da análise.
-2. Planejamento da arquitetura e organização do projeto.
-3. Configuração do ambiente de desenvolvimento.
-4. Estruturação e importação dos dados no MongoDB.
-5. Implementação dos repositórios.
-6. Implementação dos serviços.
-7. Carregamento e preparação dos dados com Pandas.
-8. Diagnóstico da qualidade e integridade dos dados.
-9. Análise exploratória e cálculo de indicadores.
-10. Desenvolvimento das visualizações analíticas.
-11. Implementação dos dashboards interativos.
-12. Documentação, testes e validação dos resultados.
+### 2. Acessar a pasta do projeto
 
-## 7. Metodologia de Desenvolvimento
+```bash
+cd Data-City
+```
 
-O projeto utiliza a metodologia ágil Scrum como referência para organização e acompanhamento das atividades.
+### 3. Criar o ambiente virtual
 
-O planejamento contempla:
+No Windows:
 
-- Definição e priorização do backlog.
-- Organização das atividades em Sprints.
-- Acompanhamento do desenvolvimento.
-- Validação das entregas.
-- Registro dos resultados e das melhorias necessárias.
+```bash
+python -m venv venv
+```
 
-As atividades devem ser registradas conforme sua execução efetiva, evitando classificar como concluídas tarefas que ainda não foram implementadas ou validadas.
+### 4. Ativar o ambiente virtual
 
-## 8. Tecnologias Utilizadas
+```bash
+venv\Scripts\activate
+```
 
-| Tecnologia | Finalidade |
-|---|---|
-| Python | Linguagem principal do projeto. |
-| MongoDB | Armazenamento dos dados. |
-| PyMongo | Comunicação com o banco de dados. |
-| Pandas | Manipulação e análise dos dados. |
-| Matplotlib | Construção de gráficos analíticos. |
-| Streamlit | Desenvolvimento dos dashboards. |
-| Folium | Construção de mapas interativos. |
-| Streamlit-Folium | Integração dos mapas com o Streamlit. |
-| Visual Studio Code | Ambiente de desenvolvimento. |
-| Git e GitHub | Controle de versão e hospedagem do código. |
+### 5. Instalar as dependências
 
-## 9. Diretrizes de Documentação
+```bash
+pip install -r requirements.txt
+```
 
-Para manter a qualidade e a consistência dos registros:
+### 6. Configurar as variáveis de ambiente
 
-- A documentação deve refletir a implementação atual.
-- Os nomes de pastas, arquivos, classes e métodos devem corresponder ao código-fonte.
-- Os resultados analíticos devem ser apresentados com base nos dados efetivamente processados.
-- As limitações do conjunto de dados devem ser explicitadas.
-- As atividades concluídas devem possuir evidências de implementação ou validação.
-- As alterações relevantes na arquitetura devem ser registradas.
+Crie um arquivo `.env` na raiz do projeto, utilizando o `.env.example` como referência.
 
-## 10. Considerações sobre os Dados
+Exemplo:
 
-O DataCity Analytics utiliza dados sintéticos referentes à cidade fictícia de Nova Esperança.
+```env
+MONGODB_URI=mongodb://localhost:27017/
+MONGODB_DATABASE=datacity_db
+```
 
-Os resultados representam cenários simulados e não devem ser interpretados como estatísticas oficiais de um município real.
+Configure também o MongoDB e importe os dados para as cinco coleções antes de executar a aplicação.
 
-As análises devem considerar as características e limitações do conjunto de dados, especialmente quanto aos registros de viagens, passageiros, veículos e ocorrências.
+## Execução do Dashboard
 
----
+Com o ambiente virtual ativado, execute:
 
-**DataCity Analytics — Análise de Dados do Transporte Público de Nova Esperança.**
+```bash
+streamlit run Dashboard/app.py
+```
+
+O Streamlit abrirá a aplicação no navegador. A página do mapa geográfico estará disponível na navegação lateral do Dashboard.
+
+## Documentação
+
+A documentação complementar está disponível na pasta `docs/`.
+
+- [Documentação geral](docs/README.md)
+- [Planejamento Scrum](docs/etapas/README_SCRUM.md)
+- [Diagnóstico e arquitetura](docs/etapas/ETAPA_01_DIAGNOSTICO_ARQUITETURA.md)
+
+## Considerações sobre os dados
+
+Os dados utilizados são sintéticos e representam uma cidade fictícia. Portanto, os indicadores e resultados obtidos têm finalidade acadêmica e demonstrativa, não representando estatísticas oficiais de uma cidade real.
+
+Algumas variáveis representam condições específicas da simulação. Por exemplo, a situação dos veículos corresponde ao estado registrado no conjunto de dados, e a quantidade de passageiros representa registros por viagem, não necessariamente pessoas únicas.
+
+## Status do projeto
+
+O projeto encontra-se em desenvolvimento. A estrutura de acesso aos dados, os serviços, os módulos de análise e as interfaces de visualização já foram implementados. As entregas de análise interpretativa e documentação final devem ser acompanhadas pelo planejamento das Sprints.
+
+## Autor
+
+Projeto acadêmico — DataCity Analytics.

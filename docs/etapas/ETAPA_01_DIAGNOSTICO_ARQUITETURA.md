@@ -33,7 +33,7 @@ Os resultados devem apoiar recomendações fundamentadas nos dados disponíveis,
 - Calcular indicadores de mobilidade;
 - Realizar análise exploratória dos dados;
 - Gerar pelo menos quatro gráficos;
-- Disponibilizar visualizações em um dashboard interativo;
+- Disponibilizar visualizações em um Dashboard interativo;
 - Apresentar informações geográficas em um mapa;
 - Exportar tabelas analíticas em CSV;
 - Produzir um notebook Jupyter e um relatório técnico em PDF.
@@ -69,7 +69,7 @@ O repositório também contém diretórios preparatórios em `src/`, destinados 
 5. O módulo Analytics carrega os dados em DataFrames;
 6. Os dados passam por verificações de qualidade, integridade e limpeza;
 7. São realizadas análises exploratórias e calculados indicadores;
-8. Os resultados são apresentados em gráficos, tabelas, dashboard e mapa geográfico;
+8. Os resultados são apresentados em gráficos, tabelas, Dashboard e mapa geográfico;
 9. Os resultados analíticos poderão ser exportados para CSV e utilizados no relatório técnico.
 
 ## 7. Banco de dados
