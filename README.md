@@ -1,4 +1,3 @@
-
 # Documentação — DataCity Analytics
 
 ## 1. Apresentação
