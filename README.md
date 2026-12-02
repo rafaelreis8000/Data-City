@@ -41,14 +41,17 @@ Analisar informações sobre regiões, linhas, veículos, viagens e ocorrências
 Data-City/
 │
 ├── Analytics/
+│   ├── __init__.py
+│   ├── data_cleaner.py
+│   ├── data_integrity.py
 │   ├── data_loader.py
 │   ├── data_quality.py
-│   ├── data_integrity.py
-│   ├── data_cleaner.py
 │   ├── eda.py
+│   ├── relationship_quality.py
 │   └── visualizations.py
 │
 ├── Config/
+│   ├── __init__.py
 │   └── database.py
 │
 ├── Dashboard/
@@ -57,33 +60,79 @@ Data-City/
 │       └── 1_Mapa_Geografico.py
 │
 ├── Repositories/
+│   ├── __init__.py
 │   ├── base_repository.py
 │   ├── linha_repository.py
+│   ├── ocorrencia_repository.py
 │   ├── regiao_repository.py
 │   ├── veiculo_repository.py
-│   ├── viagem_repository.py
-│   └── ocorrencia_repository.py
+│   └── viagem_repository.py
 │
 ├── Services/
+│   ├── __init__.py
 │   ├── linha_service.py
+│   ├── ocorrencia_service.py
 │   ├── regiao_service.py
 │   ├── veiculo_service.py
-│   ├── viagem_service.py
-│   └── ocorrencia_service.py
+│   └── viagem_service.py
 │
 ├── Scripts/
+│   ├── importar_linhas.py
+│   ├── importar_ocorrencias.py
+│   ├── importar_regioes.py
+│   ├── importar_veiculos.py
+│   ├── importar_viagens.py
+│   ├── testar_conexao.py
+│   ├── testar_data_cleaner.py
+│   ├── testar_data_integrity.py
+│   ├── testar_data_loader.py
+│   ├── testar_data_quality.py
+│   ├── testar_eda.py
+│   ├── testar_linha_service.py
+│   ├── testar_ocorrencia_repository.py
+│   ├── testar_ocorrencia_service.py
+│   ├── testar_regiao_repository.py
+│   ├── testar_regiao_service.py
+│   ├── testar_relationship_quality.py
+│   ├── testar_repository.py
+│   ├── testar_veiculo_repository.py
+│   ├── testar_veiculo_service.py
+│   ├── testar_viagem_repository.py
+│   ├── testar_viagem_service.py
+│   ├── testar_visualizations.py
+│   └── validar_relacionamentos.py
+│
+├── data/
+│   ├── LEIA-ME.md
+│   ├── linhas.json
+│   ├── ocorrencias.json
+│   ├── regioes.json
+│   ├── veiculos.json
+│   └── viagens.json
 │
 ├── docs/
 │   ├── README.md
 │   └── etapas/
-│       ├── README_SCRUM.md
-│       └── ETAPA_01_DIAGNOSTICO_ARQUITETURA.md
+│       ├── ETAPA_01_DIAGNOSTICO_ARQUITETURA.md
+│       └── README_SCRUM.md
+│
+├── outputs/
+│   └── graficos/
 │
 ├── src/
+│   ├── __init__.py
+│   ├── controllers/
+│   ├── models/
+│   ├── repositories/
+│   ├── services/
+│   └── visualizations/
+│
 ├── .env.example
+├── .gitattributes
 ├── .gitignore
-├── requirements.txt
-└── README.md
+├── LICENSE
+├── README.md
+└── requirements.txt
 ```
 
 ## Banco de dados
@@ -164,12 +213,18 @@ A documentação complementar está disponível na pasta `docs/`.
 - [Documentação geral](docs/README.md)
 - [Planejamento Scrum](docs/etapas/README_SCRUM.md)
 - [Diagnóstico e arquitetura](docs/etapas/ETAPA_01_DIAGNOSTICO_ARQUITETURA.md)
+- [Descrição dos dados](data/LEIA-ME.md)
 
 ## Considerações sobre os dados
 
 Os dados utilizados são sintéticos e representam uma cidade fictícia. Portanto, os indicadores e resultados obtidos têm finalidade acadêmica e demonstrativa, não representando estatísticas oficiais de uma cidade real.
 
-Algumas variáveis representam condições específicas da simulação. Por exemplo, a situação dos veículos corresponde ao estado registrado no conjunto de dados, e a quantidade de passageiros representa registros por viagem, não necessariamente pessoas únicas.
+Algumas variáveis representam condições específicas da simulação. Por exemplo:
+
+- A situação dos veículos corresponde ao estado registrado no conjunto de dados, e não necessariamente ao histórico completo de cada veículo.
+- A quantidade de passageiros representa registros por viagem, não necessariamente pessoas únicas.
+- A duração realizada e a duração prevista devem ser analisadas separadamente.
+- Os resultados e indicadores devem ser interpretados considerando as limitações dos dados sintéticos.
 
 ## Status do projeto
 
